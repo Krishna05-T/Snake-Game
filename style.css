@@ -1,0 +1,93 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #1a1a1a, #000);
+}
+
+/* GAME WRAPPER */
+.wrapper{
+    width: 65vmin;
+    height: 75vmin;
+    background: rgba(20, 20, 20, 0.85);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    box-shadow: 
+        0 0 40px rgba(0, 255, 255, 0.25),
+        inset 0 0 10px rgba(255, 255, 255, 0);
+    overflow: hidden;
+    border: 1px solid rgb(255, 0, 0);
+}
+
+/* HEADER / DETAILS */
+.wrapper .detail{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 25px;
+    color: #d0d0d0;
+    font-size: 1.15rem;
+    font-weight: 600;
+    background: linear-gradient(
+        to right,
+        rgba(0,255,255,0.15),
+        rgba(255,255,255,0.02)
+    );
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+/* PLAY BOARD */
+.wrapper .play-board{
+    height: calc(100% - 65px);
+    width: 100%;
+    display: grid;
+    grid-template-rows: repeat(30, 1fr);
+    grid-template-columns: repeat(30, 1fr);
+    background: linear-gradient(145deg, #0b0b0b, #111);
+    border-radius: 0 0 20px 20px;
+    position: relative;
+}
+
+/* FOOD */
+.play-board .food{
+    background: radial-gradient(circle, #ff6b6b, #ff0000);
+    border-radius: 50%;
+    box-shadow:
+        0 0 12px red,
+        0 0 25px rgb(255, 2, 2);
+    animation: pulse 1.2s infinite ease-in-out;
+}
+
+/* SNAKE BODY */
+.play-board .snack{
+    background: linear-gradient(145deg, #00ffff, #009999);
+    border-radius: 6px;
+    box-shadow:
+        0 0 10px rgba(0,255,255,0.9),
+        inset 0 0 6px rgba(255,255,255,0.3);
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+/* FOOD ANIMATION */
+@keyframes pulse {
+    0% {
+        transform: scale(0.9);
+        box-shadow: 0 0 10px red;
+    }
+    50% {
+        transform: scale(1.15);
+        box-shadow: 0 0 25px red;
+    }
+    100% {
+        transform: scale(0.9);
+        box-shadow: 0 0 10px red;
+    }
+}
